@@ -222,13 +222,9 @@ def show_prediction(c):
 
 def home():
     """Redesigned home page with clean light theme."""
-    # Compact title and language selector
-    col_title, col_lang = st.columns([6, 1])
-    with col_title:
-        st.markdown('<div style="font-size:32px; font-weight:700; color:#172033; margin:0.5rem 0;">Нууц Товчооны Аялал</div>', unsafe_allow_html=True)
-        st.caption(t("A Mongolian literary journey", "Монголын уран зохиолын аялал"))
-    with col_lang:
-        st.selectbox(t('Language / Хэл', 'Хэл'), ['English', 'Монгол'], key='language', label_visibility="hidden")
+    # Compact title
+    st.markdown('<div style="font-size:32px; font-weight:700; color:#172033; margin:0.5rem 0;">Нууц Товчооны Аялал</div>', unsafe_allow_html=True)
+    st.caption(t("A Mongolian literary journey", "Монголын уран зохиолын аялал"))
 
     lang = 'mn' if st.session_state['language'] == 'Монгол' else 'en'
 
