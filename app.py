@@ -324,22 +324,6 @@ def home():
     with st.expander(t('What am I reading?', 'Би юу уншиж байна вэ?')):
         st.write(loc(DATA['about']['edition_note']))
         st.write(loc(DATA['about']['uncertainty']))
-def home():
-    st.markdown(f'<section class="hero" style="background-image:linear-gradient(90deg,rgba(7,20,28,.90),rgba(7,20,28,.42)),url(\'{image_url("hero")}\')"><div class="eyebrow">{t("Read · Explore · Remember","Унш · Судал · Тогтоо")}</div><h1>Нууц Товчооны<br>Аялал</h1><p>{esc(t("Enter the world of the Secret History of the Mongols. Follow the people, places, and choices that shape its story.","Монголын нууц товчооны ертөнцөөр аялаарай. Өгүүлэмжийг бүтээсэн хүмүүс, газар нутаг, шийдвэрийн мөрөөр явцгаая."))}</p><div class="facts"><span>12 {t("chapter guides","бүлгийн тайлбар")}</span><span>{len(DATA["people"])} {t("people to meet","хүнтэй танилцах")}</span><span>{sum(len(c["quiz"]) for c in DATA["chapters"])} {t("quiz questions","сорилын асуулт")}</span></div></section>',unsafe_allow_html=True)
-    st.caption(f'{loc(DATA["images"]["hero"]["caption"])} · {DATA["images"]["hero"]["creator"]} · {DATA["images"]["hero"]["license"]}')
-    next_c=next((c for c in DATA['chapters'] if c['id'] not in progress['completed']),DATA['chapters'][0])
-    a,b,c=st.columns([1.4,1,1])
-    if a.button(t(f'Continue with chapter {next_c["id"]}',f'{next_c["id"]}-р бүлгээс үргэлжлүүлэх'),type='primary',use_container_width=True):go_to('read',next_c['id'])
-    if b.button(t('Meet the people','Хүмүүстэй танилцах'),use_container_width=True):go_to('people')
-    if c.button(t('Try a quiz','Сорил турших'),use_container_width=True):go_to('quiz',1)
-    st.markdown(f'<p class="intro" style="margin-top:1.5rem">{esc(loc(DATA["about"]["purpose"]))}</p>',unsafe_allow_html=True)
-    st.subheader(t('Choose your chapter','Бүлгээ сонгоорой'))
-    a,b=st.columns([2,1])
-    query=a.text_input(t('Search chapters','Бүлэг хайх'),placeholder=t('A person, a place, or a theme','Хүний нэр, газар, сэдэв'),key=f'chapter_search_{lang}')
-    theme=b.selectbox(t('Theme','Сэдэв'),['all',*THEMES],format_func=lambda k:t('All themes','Бүх сэдэв') if k=='all' else THEMES[k][0 if lang=='en' else 1],key=f'theme_{lang}')
-    found=[c for c in DATA['chapters'] if (theme=='all' or theme in c['themes']) and (not query or fold(query) in fold(json.dumps([c['title'],c['summary'],c['subtitle'],[PEOPLE[p]['name'] for p in c['people']]],ensure_ascii=False)))]
-    if not found:st.info(t('No chapters match. Try a name such as Temujin or Jamukha.','Тохирох бүлэг олдсонгүй. Тэмүжин, Жамуха зэрэг нэрээр хайж үзээрэй.'))
-    chapter_cards(found)
     with st.expander(t('What am I reading?','Би юу уншиж байна вэ?')):
         st.write(loc(DATA['about']['edition_note']));st.write(loc(DATA['about']['uncertainty']))
 
