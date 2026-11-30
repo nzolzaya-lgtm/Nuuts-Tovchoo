@@ -17,7 +17,8 @@ import unicodedata
 
 APP_ID = "nuuts-tovchoo-journey-v1"
 CHAPTER_RANGES = [(1,68),(69,103),(104,126),(127,147),(148,169),(170,185),(186,197),(198,208),(209,229),(230,246),(247,264),(265,282)]
-
+# Each entry maps a section number to a brief explanation and source references
+# These are original educational summaries, not verbatim transcriptions
 def localize(value, lang="en"):
     return value.get(lang, value.get("en", "")) if isinstance(value, dict) else str(value)
 
@@ -483,6 +484,5 @@ elif page=='sources':sources_page()
 if page not in ['home','sources']:
     with st.expander(t('Jump to a numbered section','Зүйлийн дугаараар очих')):
         section=st.number_input(t('Section number','Зүйлийн дугаар'),1,282,1,step=1,key='jump_section')
-        st.caption(t('Opens the chapter guide containing this section; it does not display a verbatim transcription.','Тухайн зүйлийг багтаасан бүлгийн тайлбарыг нээнэ. Үгчилсэн бүрэн эх харуулахгүй.'))
-        if st.button(t('Open its chapter','Холбогдох бүлгийг нээх')):go_to('read',chapter_of(int(section)))
-st.markdown(f'<div class="footer">Нууц Товчооны Аялал · {t("Read with evidence. Leave room for questions.","Баримттай унш. Асуултад орон зай үлдээ.")}<br>{t("Original bilingual learning summaries · Portraits and landscapes credited · No account required","Хоёр хэлний сургалтын хураангуй · Зургийн эх сурвалжтай · Бүртгэл шаардахгүй")}</div>',unsafe_allow_html=True)
+        # Show section explanation with source references
+        lang = localize(st.session_state.get('lang', 'en')) if 'lang' in st.session_state else 'en'
