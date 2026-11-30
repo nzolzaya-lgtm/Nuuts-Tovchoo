@@ -470,6 +470,9 @@ def sources_page():
     st.download_button(t('Download the learning dataset','Сургалтын өгөгдөл татах'),json.dumps(DATA,ensure_ascii=False,indent=2),'Nuuts_Tovchoo_Learning_Data.json','application/json')
     with st.expander(t('Collection coverage','Цуглуулгын хамрах хүрээ')):st.json(coverage)
 
+# Load section explanations from separate JSON file for runtime flexibility
+SECTION_EXPLANATIONS = json.load(open("section_explanations.json", "r", encoding="utf-8"))["explanations"]
+
 if page=='home':home()
 elif page=='read':read_chapter()
 elif page=='people':people_page()
@@ -485,4 +488,14 @@ if page not in ['home','sources']:
     with st.expander(t('Jump to a numbered section','Зүйлийн дугаараар очих')):
         section=st.number_input(t('Section number','Зүйлийн дугаар'),1,282,1,step=1,key='jump_section')
         # Show section explanation with source references
+        explanation = SECTION_EXPLANATIONS.get(str(section), {})
+        if explanation:
+            st.markdown(f'<div class="evidence"><strong>{t("Section","Зүйл")} {section}</strong><br>{loc(explanation.get("summary",""))}</div>',unsafe_allow_html=True)
+            st.caption(t('Source references:', 'Эх сурвалж талбар:'))
+            for ref in explanation.get('references', []):
+                st.caption(f'· {ref}')
+            if explanation.get('key_figures'):
+                st.caption(t('Key figures:', 'Үндэгsamжуудын нэр:')) 
+                for fig in explanation['key_figures']:
+                    st.caption(f'· {fig}')
         lang = localize(st.session_state.get('lang', 'en')) if 'lang' in st.session_state else 'en'

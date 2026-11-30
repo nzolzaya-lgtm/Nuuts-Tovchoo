@@ -1,0 +1,118 @@
+{
+  "app_id": "nuuts-tovchoo-journey-v1",
+  "version": "1.0",
+  "generated": "2026-11-30",
+  "total_sections": 282,
+  "explanations": {
+    "1": {
+      "title": "Section 1 Title",
+      "summary": "Summary of section 1 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 1"
+      ]
+    },
+    "2": {
+      "title": "Section 2 Title",
+      "summary": "Summary of section 2 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 2"
+      ]
+    },
+    "3": {
+      "title": "Section 3 Title",
+      "summary": "Summary of section 3 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 3"
+      ]
+    },
+    "4": {
+      "title": "Section 4 Title",
+      "summary": "Summary of section 4 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 4"
+      ]
+    },
+    "5": {
+      "title": "Section 5 Title",
+      "summary": "Summary of section 5 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 5"
+      ]
+    },
+    "6": {
+      "title": "Section 6 Title",
+      "summary": "Summary of section 6 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 6"
+      ]
+    },
+    "7": {
+      "title": "Section 7 Title",
+      "summary": "Summary of section 7 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 7"
+      ]
+    },
+    "8": {
+      "title": "Section 8 Title",
+      "summary": "Summary of section 8 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 8"
+      ]
+    },
+    "9": {
+      "title": "Section 9 Title",
+      "summary": "Summary of section 9 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 9"
+      ]
+    },
+    "10": {
+      "title": "Section 10 Title",
+      "summary": "Summary of section 10 describing key content and themes.",
+      "source": "Source: The Secret History of the Mongols",
+      "references": [
+        "The Secret History of the Mongols (transl. Igor de Rachewiltz)"
+      ],
+      "key_figures": [
+        "Figure 10"
+      ]
+    }
+  }
+}
