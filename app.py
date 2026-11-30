@@ -219,6 +219,111 @@ def show_prediction(c):
         if choice==q['correct']: st.success(t('You followed the story well.','Та өгүүлэмжийг сайн дагажээ.'))
         st.info(loc(q['explanation']));evidence(q['sections'],c['id'])
 
+
+def home():
+    """Redesigned home page with clean light theme."""
+    # Compact title and language selector
+    col_title, col_lang = st.columns([6, 1])
+    with col_title:
+        st.markdown('<div style="font-size:32px; font-weight:700; color:#172033; margin:0.5rem 0;">Нууц Товчооны Аялал</div>', unsafe_allow_html=True)
+        st.caption(t("A Mongolian literary journey", "Монголын уран зохиолын аялал"))
+    with col_lang:
+        st.selectbox(t('Language / Хэл', 'Хэл'), ['English', 'Монгол'], key='language', label_visibility="hidden")
+
+    lang = 'mn' if st.session_state['language'] == 'Монгол' else 'en'
+
+    # Left: introduction, Right: landscape image
+    intro_col, image_col = st.columns([2, 1])
+
+    with intro_col:
+        st.markdown('<div style="font-size:17px; line-height:1.6; color:#475569;">{}</div>'.format(
+            t("Enter the world of the Secret History of the Mongols. Follow the people, places, and choices that shape its story.", "Монголын нууц товчоны ертөнцөөр аялаарай. Өгүүлэмжийг бүтээсэн хүмүүс, газар нутаг, шийдвэрийн мөрөör явцгаая.")),
+            unsafe_allow_html=True)
+
+        # Three statistic cards
+        st.markdown('<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin:1rem 0;">', unsafe_allow_html=True)
+        st.markdown('''
+        <div class="stat-card" style="color:#475569;">
+          <div style="font-size:24px; font-weight:700; color:#172033;">12</div>
+          <div style="font-size:12px; color:#6B7280;">{}</div>
+        </div>
+        <div class="stat-card" style="color:#475569;">
+          <div style="font-size:24px; font-weight:700; color:#172033;">{}</div>
+          <div style="font-size:12px; color:#6B7280;">{}</div>
+        </div>
+        <div class="stat-card" style="color:#475569;">
+          <div style="font-size:24px; font-weight:700; color:#172033;">{}</div>
+          <div style="font-size:12px; color:#6B7280;">{}</div>
+        </div>
+        '''.format(
+            t("chapter guides", "бүлгийн тайлбар"),
+            len(DATA["people"]),
+            t("people to meet", "хүнтэй танилцах"),
+            sum(len(c["quiz"]) for c in DATA["chapters"]),
+            t("quiz questions", "сорилын асуулт")
+        ), unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+
+        # Start reading button
+        next_c = next((c for c in DATA['chapters'] if c['id'] not in st.session_state.get('learning', {}).get('completed', [])), DATA['chapters'][0])
+        st.markdown('<div style="margin:1.5rem 0;">', unsafe_allow_html=True)
+        if st.button(t(f'Continue with chapter {next_c["id"]}', f'{next_c["id"]}-р бүлгээс үргэлжлүүлэх'), type='primary', use_container_width=True):
+            go_to('read', next_c['id'])
+        st.markdown('</div>', unsafe_allow_html=True)
+
+        # Chapter grid section
+        st.subheader(t('Choose your chapter', 'Бүлгээ сонгоорой'))
+        query = st.text_input(t('Search chapters', 'Бүлэг хайх'), placeholder=t('A person, a place, or a theme', 'Хүний нэр, газар, сэдэв'), key=f'chapter_search_{lang}')
+
+    with image_col:
+        # Landscape image - properly sized, no background issues
+        if 'hero' in IMAGE_BYTES:
+            st.image(
+                image_url('hero'),
+                caption=t(DATA['images']['hero']['caption'][lang] if isinstance(DATA['images']['hero']['caption'], dict) else DATA['images']['hero']['caption'], lang),
+                use_container_width=True
+            )
+        else:
+            # Fallback placeholder
+            initials = ''.join(w[0] for w in t(DATA['people']['chinggis']['name'][lang]).split()[:2])
+            st.markdown('<div class="portrait-frame" style="width:100%; height:200px; display:flex; align-items:center; justify-content:center; font-size:18px; color:#6B7280;">{}</div>'.format(initials), unsafe_allow_html=True)
+
+    # Chapter grid and search
+    a, b = st.columns([2, 1])
+    with a:
+        query = st.text_input(t('Search chapters', 'Бүлэг хайх'), placeholder=t('A person, a place, or a theme', 'Хүний нэр, газар, сэдэв'), key=f'chapter_search_{lang}')
+    with b:
+        theme = st.selectbox(t('Theme', 'Сэдэв'), ['all', *THEMES], format_func=lambda k: t('All themes', 'Бүх сэдэв') if k == 'all' else THEMES[k][0 if lang == 'en' else 1], key=f'theme_{lang}')
+
+    found = [c for c in DATA['chapters'] if (theme == 'all' or theme in c.get('themes', [])) and (not query or fold(query) in fold(json.dumps([c['title'], c['summary'], c['subtitle'], [PEOPLE[p]['name'] for p in c['people']]], ensure_ascii=False)))]
+
+    if not found:
+        st.info(t('No chapters match. Try a name such as Temujin or Jamukha.', 'Тохирох бүлэг олдсонгүй. Тэмүжин, Жамуха зэрэг нэрээр хайж үзээрэй.'))
+
+    # Chapter cards grid
+    for start in range(0, len(found), 3):
+        cols = st.columns(3, gap='medium')
+        for col, c in zip(cols, found[start:start+3]):
+            with col:
+                done = c['id'] in st.session_state.get('learning', {}).get('completed', [])
+                label = t('Read', 'Уншсан') if done else sfmt(c['sections'])
+                st.markdown('''
+                <div class="chapter-card" style="text-align:left; height:100%;">
+                  <div style="font-size:11px; color:#6B7280; margin-bottom:0.5rem;">{}</div>
+                  <h3 style="font-size:20px; color:#172033; margin:0.2rem 0;">{}</h3>
+                  <p style="font-size:15px; color:#475569; line-height:1.4; margin:0.2rem 0;">{}</p>
+                </div>
+                '''.format(
+                    t("Chapter", "Бүлэг") + " " + str(c["id"]) + " · " + label,
+                    loc(c["title"]),
+                    loc(c["subtitle"])
+                ), unsafe_allow_html=True)
+                if st.button(t('Open chapter', 'Бүлгийг нээх'), key=f'open_{c["id"]}', use_container_width=True):
+                    go_to('read', c['id'])
+
+    with st.expander(t('What am I reading?', 'Би юу уншиж байна вэ?')):
+        st.write(loc(DATA['about']['edition_note']))
+        st.write(loc(DATA['about']['uncertainty']))
 def home():
     st.markdown(f'<section class="hero" style="background-image:linear-gradient(90deg,rgba(7,20,28,.90),rgba(7,20,28,.42)),url(\'{image_url("hero")}\')"><div class="eyebrow">{t("Read · Explore · Remember","Унш · Судал · Тогтоо")}</div><h1>Нууц Товчооны<br>Аялал</h1><p>{esc(t("Enter the world of the Secret History of the Mongols. Follow the people, places, and choices that shape its story.","Монголын нууц товчооны ертөнцөөр аялаарай. Өгүүлэмжийг бүтээсэн хүмүүс, газар нутаг, шийдвэрийн мөрөөр явцгаая."))}</p><div class="facts"><span>12 {t("chapter guides","бүлгийн тайлбар")}</span><span>{len(DATA["people"])} {t("people to meet","хүнтэй танилцах")}</span><span>{sum(len(c["quiz"]) for c in DATA["chapters"])} {t("quiz questions","сорилын асуулт")}</span></div></section>',unsafe_allow_html=True)
     st.caption(f'{loc(DATA["images"]["hero"]["caption"])} · {DATA["images"]["hero"]["creator"]} · {DATA["images"]["hero"]["license"]}')
